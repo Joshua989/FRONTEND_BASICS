@@ -1,0 +1,371 @@
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #FFFFFF;
+      --black: #000000;
+      --dark-bg: #0D0D0D;
+      --card-bg: #1A1A1A;
+      --active-blue: #4B6BFF;
+      --lime: #C8FF00;
+      --red: #FF3B30;
+      --purple: #8844FF;
+      --dark-gray: #2A2A2A;
+      --eth-blue: #627EEA;
+      --dot-gray: #E5E5E5;
+      --muted: #888888;
+      --font: 'DM Sans', sans-serif;
+    }
+
+    html, body {
+      font-family: var(--font);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── DOT GRID HELPERS ── */
+    .dot-light {
+      background-color: var(--white);
+      background-image: radial-gradient(circle, #d4d4d4 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    .dot-dark {
+      background-color: var(--dark-bg);
+      background-image: radial-gradient(circle, #222 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    /* ══════════════════════════════════════
+       SECTION 1 — HERO (WHITE)
+    ══════════════════════════════════════ */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .globe-icon {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: conic-gradient(#ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff, #ff6b6b);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .globe-icon::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 4px, rgba(0,0,0,0.18) 4px, rgba(0,0,0,0.18) 5px
+      ),
+      repeating-linear-gradient(
+        90deg, transparent, transparent 4px, rgba(0,0,0,0.18) 4px, rgba(0,0,0,0.18) 5px
+      );
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links a.active { color: var(--active-blue); }
+
+    .btn-wallet {
+      background: var(--black); color: var(--white);
+      font-family: var(--font); font-size: 13px; font-weight: 600;
+      border: none; border-radius: 8px;
+      padding: 10px 20px; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-wallet:hover { opacity: 0.8; }
+
+    /* ── HERO CONTENT ── */
+    .hero-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 560px;
+    }
+
+    .hero-text {
+      position: relative; z-index: 5;
+      text-align: center;
+      max-width: 420px;
+    }
+    .hero-text h1 {
+      font-size: 56px; font-weight: 900;
+      color: var(--black); line-height: 1.08;
+      letter-spacing: -1.5px;
+    }
+    .hero-text p {
+      font-size: 13.5px; font-weight: 400;
+      color: var(--muted); line-height: 1.6;
+      margin: 16px auto 24px;
+      max-width: 290px;
+    }
+    .btn-follow {
+      display: inline-block;
+      background: var(--black); color: var(--white);
+      font-family: var(--font); font-size: 14px; font-weight: 600;
+      border: none; border-radius: 8px;
+      padding: 13px 36px; cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn-follow:hover { transform: translateY(-2px); opacity: 0.85; }
+
+    /* ── FLOATING NFT ICONS ── */
+    .nft-icon {
+      position: absolute;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      animation: float 4s ease-in-out infinite;
+    }
+    .nft-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .nft-icon:nth-child(1) { animation-delay: 0s; }
+    .nft-icon:nth-child(2) { animation-delay: 0.7s; }
+    .nft-icon:nth-child(3) { animation-delay: 1.4s; }
+    .nft-icon:nth-child(4) { animation-delay: 0.3s; }
+    .nft-icon:nth-child(5) { animation-delay: 1.0s; }
+    .nft-icon:nth-child(6) { animation-delay: 1.7s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Icon 1 — top left, black bg, bear */
+    .icon-1 {
+      width: 102px; height: 102px;
+      background: #111;
+      top: 42px; left: 300px;
+    }
+    /* Icon 2 — top center-left, black bg */
+    .icon-2 {
+      width: 74px; height: 74px;
+      background: #1a1a1a;
+      top: 220px; left: 180px;
+    }
+    /* Icon 3 — left side large, globe */
+    .icon-3 {
+      width: 136px; height: 136px;
+      background: #111;
+      top: 70%; left: 300px;
+      transform: translateY(-50%);
+      border-radius: 28px;
+    }
+    /* Icon 4 — top right, purple */
+    .icon-4 {
+      width: 104px; height: 104px;
+      background: #2d1f5e;
+      top: 60px; right: 20%;
+    }
+    /* Icon 5 — bottom left, light gray */
+    .icon-5 {
+      width: 112px; height: 112px;
+      background: #f0f0f0;
+      bottom: 60px; left: 20%;
+    }
+    /* Icon 6 — bottom right large, lime */
+    .icon-6 {
+      width: 165px; height: auto;
+      background: var(--lime);
+      bottom: 50px; right: 25%;
+      border-radius: 28px;
+    }
+
+    /* SVG characters inside icons */
+    .icon-1 svg, .icon-2 svg, .icon-3 svg,
+    .icon-4 svg, .icon-5 svg, .icon-6 svg {
+      width: 75%; height: 75%;
+    }
+
+    /* ══════════════════════════════════════
+       SECTION 2 — DARK GALLERY
+    ══════════════════════════════════════ */
+    .gallery-section {
+      width: 100%;
+      padding: 48px 48px 0;
+    }
+
+    /* ── SECTION HEADER ── */
+    .gallery-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 28px;
+    }
+    .gallery-header h2 {
+      font-size: 17px; font-weight: 700;
+      color: var(--white);
+    }
+    .filter-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--dark-gray); color: #ccc;
+      font-family: var(--font); font-size: 12px;
+      border: 1px solid #333; border-radius: 20px;
+      padding: 5px 14px; cursor: pointer;
+    }
+    .filter-pill svg { width: 10px; height: 10px; }
+
+    /* ── NFT CARDS ── */
+    .cards-row {
+      display: flex; gap: 22px;
+    }
+
+    .nft-card {
+      flex: 1; border-radius: 20px;
+      background: var(--card-bg);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .nft-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.5);
+    }
+
+    .card-img {
+      width: 100%; height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .card-img svg,
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .card-1-img { background: #FF3B30; }
+    .card-2-img { background: linear-gradient(135deg, #6620d4 0%, #8844FF 100%); }
+    .card-3-img { background: #2A2A2A; }
+
+    .card-body { padding: 16px 18px 18px; }
+    .card-name {
+      font-size: 16px; font-weight: 700;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .card-price {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; color: #aaa;
+    }
+    .eth-icon {
+      width: 16px; height: 16px;
+      background: var(--eth-blue);
+      clip-path: polygon(50% 0%, 100% 38%, 50% 52%, 0% 38%);
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 48px 28px;
+      position: relative;
+    }
+
+    .footer-left { display: flex; flex-direction: column; gap: 4px; }
+    .footer-left span {
+      font-size: 11px; color: #555;
+    }
+    .footer-left a {
+      font-size: 11px; color: #555;
+      text-decoration: none;
+    }
+    .footer-left a:hover { color: #888; }
+
+    .footer-center { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .footer-center label {
+      font-size: 11px; font-weight: 600;
+      color: #aaa; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .email-row {
+      display: flex; align-items: center;
+      background: #1a1a1a; border: 1px solid #333;
+      border-radius: 7px; overflow: hidden;
+      width: 200px;
+    }
+    .email-row input {
+      flex: 1; background: none; border: none;
+      color: #ccc; font-family: var(--font); font-size: 12px;
+      padding: 8px 12px; outline: none;
+    }
+    .email-row input::placeholder { color: #555; }
+    .email-row button {
+      background: #333; border: none; color: #aaa;
+      padding: 8px 10px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .email-row button:hover { background: #444; }
+
+    .footer-right { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+    .footer-right label {
+      font-size: 11px; font-weight: 600;
+      color: #aaa; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .cookie-btns { display: flex; gap: 8px; }
+    .cookie-btns button {
+      background: #222; color: #ccc; border: 1px solid #333;
+      font-family: var(--font); font-size: 11px;
+      border-radius: 6px; padding: 6px 14px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .cookie-btns button:hover { background: #333; }
+
+    .social-icons { display: flex; gap: 12px; align-items: center; margin-left: 32px; }
+    .social-icons a {
+      color: #666; font-size: 16px; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .social-icons a:hover { color: #aaa; }
+    .social-icons svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* ── COOKIE MONSTER OVERFLOW CHARACTER ── */
+    .cookie-monster {
+      position: absolute;
+      bottom: 0; right: 280px;
+      width: 160px; height: 190px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .cookie-monster svg { width: 100%; height: 100%; }
+
+    /* ── RESPONSIVE TOUCH ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero-text h1 { font-size: 36px; }
+      .nft-icon { display: none; }
+      .gallery-section { padding: 32px 20px 0; }
+      .cards-row { flex-direction: column; }
+      footer { flex-direction: column; gap: 24px; padding: 24px 20px; }
+      .cookie-monster { display: none; }
+    }
